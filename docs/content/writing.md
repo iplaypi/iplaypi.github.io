@@ -135,4 +135,5 @@ grep -c '<!-- more -->' source/_posts/<你的文章>.md
 ## 5. 发布
 
 分支用 `post-<id>`（`<id>` 为 front-matter 里的 10 位 id），PR base 选 `source`。
+合并后文章会自动出现在 `/guide/`，清单由 `scripts/guide-list.js` 在构建时生成，无需手工维护。
 提交、推送、等 CI、验证产物、回滚，全部见 [`../ops/build-deploy.md`](../ops/build-deploy.md)。
