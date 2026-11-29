@@ -176,7 +176,7 @@ idf = log(1 + (docCount - docFreq + 0.5) / (docFreq + 0.5))
               }
             },
             { "terms": { "sentiment": ["1", "0", "-1"] } },
-            { "terms": { "cat_id": ["3"] } },
+            { "terms": { "site_id": ["3"] } },
             { "range": { "content_len": { "from": 500, "to": 15000 } } },
             {
               "bool": {
@@ -195,7 +195,7 @@ idf = log(1 + (docCount - docFreq + 0.5) / (docFreq + 0.5))
       },
       "functions": [
         {
-          "filter": { "term": { "cat_id": "3" } },
+          "filter": { "term": { "site_id": "3" } },
           "weight": 0.7
         },
         {
@@ -247,7 +247,7 @@ idf = log(1 + (docCount - docFreq + 0.5) / (docFreq + 0.5))
 
 - **发表时间**：`range` 指定时间范围，格式 `yyyyMMddHHmmss`，时区 `+08:00`；
 - **情感**：`terms` 指定 `1/0/-1`，按需调整；
-- **网站分类**：`terms` 指定 `cat_id`，例如新闻、问答；
+- **网站分类**：`terms` 指定 `site_id`，例如新闻、问答；
 - **正文长度**：`range` 限制在 `500 ~ 15000`，过滤掉过短和超长文本；
 - **关键词**：`match_phrase` 同时匹配 `content` 和 `title`，多字段用 `should` 包一层并指定 `minimum_should_match=1`，外层 boost 设为 `2`。
 
@@ -265,7 +265,7 @@ idf = log(1 + (docCount - docFreq + 0.5) / (docFreq + 0.5))
 过滤条件，命中即排除，**不返回也不参与评分**：
 
 - 垃圾站点、垃圾作者；
-- 社媒营销广告，例如 `social_media_ad = 2`；
+- 营销广告，`is_ad = 1`；
 - 敏感词，匹配 `content` 和 `title`。
 
 ## 附加语句：低分兜底
@@ -300,7 +300,7 @@ idf = log(1 + (docCount - docFreq + 0.5) / (docFreq + 0.5))
 `explain` 接口可以解释某条文档为什么得到这个分数，适合核对权重是否按预期生效：
 
 ```json
-GET /demo-newsforum-post-index/_explain/1
+GET /demo-post-index/_explain/1
 {
   "query": {
     "match": { "title": "示例品牌" }
