@@ -14,6 +14,7 @@
 7. **不 checkout `master`**：macOS 大小写不敏感，`tags/Java` 与 `tags/java` 会互相覆盖，`git add -A` 会污染线上。
 8. **不碰 `.travis.yml`**：已失效，仅作历史留存；CI 改动只在 `.github/workflows/` 下。
 9. **变更默认走 PR 合入 `source`**：base 固定 `source`（不是 `master`），Squash 合并后删除分支；合并即触发构建。分支名：管理规范 `update_agents`、草稿 `draft-<文章id>`、发文 `post-<文章id>`、其他 `other-<主题>`。
+10. **PR 后即时通知，不跟踪部署**：创建 PR 后立即把链接发给用户；合并后立即告知结果。不轮询 `master`、不等待 Actions 完成，除非用户明确要求。
 
 发布 = PR 合入 `source`；回滚 = `git revert` 开 PR 合入。任何情况下都不直接改 `master`。
 
