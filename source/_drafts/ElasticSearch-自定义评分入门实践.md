@@ -58,7 +58,8 @@ ES 5.x 起默认的相似度算法是 BM25，核心仍然是 TF-IDF 的变体。
 
 
 ```
-tfNorm = (freq * (k1 + 1)) / (freq + k1 * (1 - b + b * fieldLength / avgFieldLength))
+tfNorm = (freq * (k1 + 1))
+       / (freq + k1 * (1 - b + b * fieldLength / avgFieldLength))
 ```
 
 - `freq`：分词 term 在当前文档字段中出现的次数；
