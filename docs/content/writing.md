@@ -57,7 +57,7 @@ keywords: es-hadoop,中文字段,Elasticsearch
 - `date` 的语义是「成文时间」，`updated` 是「维护时间」，两者不混用；
 - 老稿的归档位置才符合史实；
 - 主题当前 `post_meta.updated_at: false`，读者只看到 `date`；
-- 代价是首页、归档、标签页、Atom 都不会给它好位置，必须做曝光补偿，见 [`drafts.md`](drafts.md) 第 4 节。
+- 代价是首页、归档、标签页、Atom 都不会给它好位置，必须做曝光补偿，见 [`drafts.md`](drafts.md) 第 5 节。
 
 ## 3. 正文结构
 

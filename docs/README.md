@@ -9,10 +9,10 @@
 | 文档 | 解决什么问题 | 什么时候读 | 最后核对 |
 | --- | --- | --- | --- |
 | [`ops/environment.md`](ops/environment.md) | Node/fnm 切换、`npm ci`、lockfile、本地预览、macOS 大小写碰撞、代理 | 新机器配环境、切 Node、装依赖、`npm ci` 报错、本地检出 `master` 前 | 2026-11-29 |
-| [`ops/build-deploy.md`](ops/build-deploy.md) | 分支模型、PR 评审规范、GitHub Actions、`master` 覆盖机制、发布与回滚 | 改 CI、发布、排查部署失败、需要回滚 | 2026-11-29 |
+| [`ops/build-deploy.md`](ops/build-deploy.md) | 分支模型、PR 评审规范、GitHub Actions、`master` 覆盖机制、发布与回滚 | 改 CI、发布、排查部署失败、需要回滚 | 2026-11-30 |
 | [`ops/troubleshooting.md`](ops/troubleshooting.md) | 症状 → 原因 → 处理 速查表 | 构建/部署/环境报错，先查这里 | 2026-11-29 |
 | [`content/writing.md`](content/writing.md) | 写作流程、front-matter 规范、正文结构、发布前自检 | 新写文章、修改文章元数据 | 2026-11-29 |
-| [`content/drafts.md`](content/drafts.md) | 草稿目录、预览边界、`hexo publish` 的坑、老稿转正与曝光补偿 | 写草稿、把 `_drafts` 旧稿转正 | 2026-11-29 |
+| [`content/drafts.md`](content/drafts.md) | 草稿目录、人工审核闸门、预览边界、`hexo publish` 的坑、老稿转正与曝光补偿 | 写草稿、把 `_drafts` 旧稿转正 | 2026-11-30 |
 | [`content/taxonomy.md`](content/taxonomy.md) | 标签大小写强制清单、分类映射、检查脚本 | 新增/修改标签或分类前 | 2026-11-29 |
 | [`backlog/todo.md`](backlog/todo.md) | 三项有意延后的待办（百度推送、旧标签 301、删 `.travis.yml`） | 规划下一步工作时 | 2026-11-29 |
 | [`backlog/known-issues.md`](backlog/known-issues.md) | 已知但暂不处理的问题 | 看到 Dependabot 告警、想升级依赖前 | 2026-11-29 |
