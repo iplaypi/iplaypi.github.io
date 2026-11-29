@@ -19,7 +19,7 @@
 
 默认所有变更走 PR 合入 `source`，`source` 不接受日常直推。
 
-> **草稿/未发布文章闸门（强制）**：`source/_drafts/` 以及任何尚未公开的新文章，在用户人工审核通过前**只留本地**。流程固定为：本地预览（`npx hexo server --draft -p 4000`）→ 用户明确确认 → 才 commit / push / 开 PR。确认前禁止 `git push`、禁止创建远程分支、禁止开 PR；确认后再改正文、标题或 front-matter 需重新确认。本闸门仅适用于文章内容；管理规范、CI 等变更按常规 PR 流程。详见 [`../content/drafts.md`](../content/drafts.md) 第 2 节。
+> **草稿/未发布文章闸门（强制）**：`source/_drafts/` 以及任何尚未公开的新文章，在用户人工审核通过前**只留本地**。流程固定为：本地预览（`npx hexo server --draft -p 4000`）→ 用户明确确认 → commit / push 草稿（固定产出）→ 开 PR。确认前禁止 `git push`、禁止创建远程分支、禁止开 PR；确认后再改正文、标题或 front-matter 需重新确认。草稿 PR 合并后再开 `post-<id>` 转正，转正 PR 必须删除 `_drafts` 副本。本闸门仅适用于文章内容；管理规范、CI 等变更按常规 PR 流程。详见 [`../content/drafts.md`](../content/drafts.md) 第 2 节。
 
 ### 2.1 提 PR
 

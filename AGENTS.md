@@ -14,7 +14,7 @@
 7. **不 checkout `master`**：macOS 大小写不敏感，`tags/Java` 与 `tags/java` 会互相覆盖，`git add -A` 会污染线上。
 8. **不碰 `.travis.yml`**：已失效，仅作历史留存；CI 改动只在 `.github/workflows/` 下。
 9. **变更默认走 PR 合入 `source`**：base 固定 `source`（不是 `master`），Squash 合并后删除分支；合并即触发构建。分支名：管理规范 `update_agents`、草稿 `draft-<文章id>`、发文 `post-<文章id>`、其他 `other-<主题>`。
-10. **草稿/未发布文章先本地预览，人工确认后才 push/PR**：审核前内容只留本地 `source/_drafts/`；先跑 `npx hexo server --draft -p 4000` 让用户预览并明确确认，才可 commit/push `draft-<id>` 并开 PR。确认前禁止 `git push`、禁止建远程分支、禁止 PR；确认后正文再改，须重新确认。**仅约束文章内容；更新 `AGENTS.md`、`docs/`、CI 等管理变更照常走 PR。**细节见 `docs/content/drafts.md` 第 2 节。
+10. **草稿/未发布文章先本地预览，人工确认后才 push/PR**：审核前内容只留本地 `source/_drafts/`；先跑 `npx hexo server --draft -p 4000` 让用户预览并明确确认，才可 commit/push `draft-<id>` 并开 PR。确认前禁止 `git push`、禁止建远程分支、禁止 PR；确认后正文再改，须重新确认。确认通过后**先提交草稿把产出固定**（push 到 `draft-<id>`），草稿 PR 合并后再开 `post-<id>` 转正，转正 PR 必须删除 `_drafts` 副本。**仅约束文章内容；更新 `AGENTS.md`、`docs/`、CI 等管理变更照常走 PR。**细节见 `docs/content/drafts.md` 第 2、4 节。
 11. **PR 后即时通知，不合并、不跟踪部署**：创建 PR 后立即把链接发给用户并停止；**不执行合并**（API、网页、auto-merge 都不行），由用户审阅后手动合并；不轮询 `master`、不等待 Actions 完成，除非用户明确要求。
 
 发布 = PR 合入 `source`；回滚 = `git revert` 开 PR 合入。任何情况下都不直接改 `master`。

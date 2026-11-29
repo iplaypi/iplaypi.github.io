@@ -24,14 +24,17 @@
 > **适用范围**：仅文章草稿/未发布正文。更新 `AGENTS.md`、`docs/`、CI 配置等管理变更不走此闸门，按常规 PR 流程处理。
 
 ```text
-本地草稿 → 本地预览 → 用户明确确认 → commit/push → PR（base = source）
+本地草稿 → 本地预览 → 用户明确确认 → commit/push 草稿（draft-<id>）→ 合并草稿 PR
+        → 转正（post-<id>，删除 _drafts 副本）→ 合并转正 PR
 ```
 
 1. 新建或修改 `source/_drafts/` 后，先启动 `npx hexo server --draft -p 4000`，把预览地址和本次修改点交给用户。
 2. 必须由用户明确表示「可以提交 / 没问题 / 发 PR」之类；沉默、只回复文章内容意见都不算确认。
 3. 确认前：**不得 `git push`、不得创建远程分支、不得开 PR**；本地 commit 也先不做，保持工作区可改。
 4. 用户确认后才 commit / push `draft-<id>` 并开 PR；Agent 仍不合并，由用户手动 Squash merge。
-5. 确认后若再改正文、标题或 front-matter，原确认失效，必须重新本地预览并再次确认。
+5. **确认后先提交草稿，把产出固定下来**：push 到 `draft-<id>`、产生远程提交，才算这次写作的交付凭证。不要跳过这一步直接转正，也不要只在本地改完就宣称完成。
+6. **草稿 PR 合并之后才开转正 PR** `post-<id>`，且转正 PR 必须删除 `source/_drafts/` 下的同名文件，避免仓库长期留两份副本。做法见第 4 节「与草稿 PR 的衔接」。
+7. 确认后若再改正文、标题或 front-matter，原确认失效，必须重新本地预览并再次确认。
 
 > 原因：仓库和 `source` 分支都是公开的，未发布文章一旦 push 就等于公开。GitHub 不支持「公开仓库里单独隐藏某个分支」，详见 [`../ops/build-deploy.md`](../ops/build-deploy.md) 第 2 节。
 
@@ -73,6 +76,32 @@ sed -n '1,12p' source/_posts/<文件>.md
 ```
 
 转正同样受第 2 节闸门约束：先本地预览并取得用户确认，之后才 commit / push / 开 PR。然后按 [`writing.md`](writing.md) 第 4 节跑自检，再按 [`../ops/build-deploy.md`](../ops/build-deploy.md) 发布。
+
+### 与草稿 PR 的衔接（必读）
+
+草稿 PR 合并后，`source` 上已经有 `_drafts/<文件>.md`。此时直接开转正 PR 会踩两个坑：
+
+1. 分支基于草稿 PR 之前的 `source`，diff 显示成「新增 `_posts` 文件」，看不出是转正；
+2. 不删草稿，合并后仓库同时存在 `_drafts` 和 `_posts` 两份。
+
+正确做法是先同步、再删除，让 git 识别成重命名（rename），diff 只剩 front-matter 的 `updated` 和转正说明：
+
+```bash
+git fetch origin source
+git checkout post-<id>
+git rebase origin/source                          # 跟上草稿 PR 的合并提交
+git rm "source/_drafts/<文件>.md"                 # 删掉草稿副本
+git commit --amend -m "post: <标题>（id <id>）"   # 并入转正提交
+git push --force-with-lease origin post-<id>
+```
+
+预期结果：`git diff --name-status origin/source..HEAD` 输出一行 `R099`，例如
+
+```text
+R099  source/_drafts/ElasticSearch-自定义评分入门实践.md  source/_posts/ElasticSearch-自定义评分入门实践.md
+```
+
+> **反面案例（2026-11-30，id `2023030901`）**：草稿 PR #178 先合并，转正 PR #180 最初只基于草稿 PR 之前的 `source`，导致 PR 里看不到「转正」、草稿文件也没删；靠事后 `rebase + git rm` 才还原成一条干净的 `R099`。为避免跨两个 PR 反复修补，也可以按第 2 节第 6 条**先把草稿 PR 合并干净，再动转正**。
 
 ## 5. 老稿转正的曝光补偿（强制）
 
