@@ -2,12 +2,14 @@
 title: ElasticSearch 自定义评分入门实践
 id: 2023030901
 date: 2023-03-09 21:30:00
-updated: 2023-03-09 21:30:00
+updated: 2026-11-30 00:36:34
 categories: 大数据技术知识
 tags: [Elasticsearch, function_score, ranking]
 keywords: Elasticsearch,function_score,自定义评分,相关性排序
 ---
 
+
+> 本文初稿写于 2023 年 3 月，2026 年 11 月整理后发布。
 
 业务搜索里，Elasticsearch 自带的评分能回答「这段文本有多相关」，但回答不了「哪条内容更值得优先展示」。同一个关键词下，国家级站点的报道和普通站点的转载，相关分可能差不多；互动量高的内容，也不会因为「更受关注」而获得额外权重。
 
