@@ -62,10 +62,11 @@ git push -u origin update_agents
 ### 2.4 合并即发布
 
 - 合并到 `source` 后 GitHub Actions 自动构建并强推 `master`，约 3~5 分钟。
+- **Agent 协作约定**：创建 PR 后立即把链接发给用户；合并后立即告知结果。不轮询 `master`、不等待 Actions 完成（用户明确要求除外）。
 - 构建失败时 `master` 不会被改动（守卫步骤会拦住）。
 - 提交信息用 Conventional Commit：`post:` 新文章 / `fix:` 修正 / `docs:` 文档 / `chore:` 杂项 / `ci:` 流水线 / `draft:` 草稿。
 
-### 产物验证（不要 checkout master）
+### 产物验证（按需，不要 checkout master）
 
 ```bash
 git fetch origin master
@@ -73,6 +74,8 @@ git log --oneline -1 origin/master                    # 应为最新的 Auto Bui
 git show origin/master/<id>.html | head -30           # 文章是否渲染
 git show origin/master/tags/<Tag>/index.html | grep -c "<关键词>"
 ```
+
+> 以上仅在用户要求或排查问题时执行；PR 合并后不做例行检查。
 
 ## 3. CI 配置
 
