@@ -24,29 +24,42 @@
 ```bash
 git checkout source
 git pull
-git checkout -b codex/<主题>     # AI 用 codex/；人工可用 feat|fix|docs|post/<主题>
+git checkout -b update_agents     # 分支命名见 2.2
 
 # 改文章 / 配置 / 主题 / 文档
 git add -A
 git commit -m "<type>: <说明>"
-git push -u origin codex/<主题>
+git push -u origin update_agents
 ```
 
 然后在 GitHub 网页创建 Pull Request：**base 必须是 `source`，不是 `master`**。
 本机没装 `gh` 时用网页；装了可用 `gh pr create --base source --fill`。
 
-### 2.2 PR 规范
+### 2.2 分支命名（强制）
+
+| 场景 | 命名 | 示例 |
+| --- | --- | --- |
+| 更新管理规范（`AGENTS.md`、`docs/`） | `update_agents` | `update_agents` |
+| 写草稿 | `draft-<文章id>` | `draft-2026112901` |
+| 发布文章 | `post-<文章id>` | `post-2026112901` |
+| 其他（修 CI、回滚、杂项） | `other-<主题>` | `other-revert-1a2b3c4` |
+
+- `<文章id>` 即 front-matter 里的 10 位 `id`，不是日期串。
+- `update_agents` 是固定名；合并时删除分支，下次可复用。
+- 不接受 `codex/`、`feat/` 等其它前缀。
+
+### 2.3 PR 规范
 
 | 项 | 规则 |
 | --- | --- |
-| 分支 | `codex/<主题>` / `feat/<主题>` / `fix/<主题>` / `docs/<主题>` / `post/<id>` |
+| 分支 | 按 2.2：`update_agents` / `draft-<id>` / `post-<id>` / `other-<主题>` |
 | base | 固定 `source`；`master` 永不作为 base |
 | 标题 | Conventional Commit 风格，如 `docs: 拆分 AGENTS.md 为 docs 规范库` |
 | 描述 | 必含：变更内容 / 影响面 / 验证方式 / 回滚方式 |
 | 合并 | Squash merge；合并后删除分支 |
 | 例外 | 无。紧急修复也走 PR，可缩短评审时间 |
 
-### 2.3 合并即发布
+### 2.4 合并即发布
 
 - 合并到 `source` 后 GitHub Actions 自动构建并强推 `master`，约 3~5 分钟。
 - 构建失败时 `master` 不会被改动（守卫步骤会拦住）。
@@ -92,9 +105,9 @@ git show origin/master/tags/<Tag>/index.html | grep -c "<关键词>"
 
 ```bash
 git checkout source && git pull
-git checkout -b fix/revert-<short-sha>
+git checkout -b other-revert-<short-sha>
 git revert <bad-commit>
-git push -u origin fix/revert-<short-sha>
+git push -u origin other-revert-<short-sha>
 # 创建 PR（base = source），合并后 CI 自动覆盖 master
 ```
 

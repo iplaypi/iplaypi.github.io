@@ -134,4 +134,5 @@ grep -c '<!-- more -->' source/_posts/<你的文章>.md
 
 ## 5. 发布
 
+分支用 `post-<id>`（`<id>` 为 front-matter 里的 10 位 id），PR base 选 `source`。
 提交、推送、等 CI、验证产物、回滚，全部见 [`../ops/build-deploy.md`](../ops/build-deploy.md)。

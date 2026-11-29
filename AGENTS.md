@@ -13,7 +13,7 @@
 6. **文章 front-matter**：`id` 必须是 10 位数字且 `YYYYMMDD` 与 `date` 同日；`date` 保留原写作日期，`updated` 记发布/修订时间。
 7. **不 checkout `master`**：macOS 大小写不敏感，`tags/Java` 与 `tags/java` 会互相覆盖，`git add -A` 会污染线上。
 8. **不碰 `.travis.yml`**：已失效，仅作历史留存；CI 改动只在 `.github/workflows/` 下。
-9. **变更默认走 PR 合入 `source`**：base 固定 `source`（不是 `master`），Squash 合并后删除分支；合并即触发构建。不直接向 `source` 推日常提交。
+9. **变更默认走 PR 合入 `source`**：base 固定 `source`（不是 `master`），Squash 合并后删除分支；合并即触发构建。分支名：管理规范 `update_agents`、草稿 `draft-<文章id>`、发文 `post-<文章id>`、其他 `other-<主题>`。
 
 发布 = PR 合入 `source`；回滚 = `git revert` 开 PR 合入。任何情况下都不直接改 `master`。
 
@@ -60,9 +60,9 @@ npm ci --no-audit --no-fund
 
 # 提 PR（base 选 source）
 git checkout source && git pull
-git checkout -b codex/<主题>
+git checkout -b update_agents     # 命名见 docs/ops/build-deploy.md 2.2
 git add -A && git commit -m "<type>: <说明>"
-git push -u origin codex/<主题>
+git push -u origin update_agents
 # 然后在 GitHub 创建 PR：base = source
 
 # 验证线上产物（不要 checkout master）

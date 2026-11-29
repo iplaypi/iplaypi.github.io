@@ -10,6 +10,7 @@
 | 项 | 实际情况 |
 | --- | --- |
 | 目录 | `source/_drafts/`（Hexo 的 `draft` layout） |
+| 分支 | `draft-<文章id>`（PR base 选 `source`） |
 | 配置 | `_config.yml` 里 `render_drafts: false` |
 | 新建 | `npx hexo new draft "标题"` |
 | 预览 | `npx hexo server --draft -p 4000` |
@@ -28,6 +29,8 @@
   （2026-11 实测 27/28 篇草稿如此），所以**草稿阶段就要把 `id` 定成 10 位**。
 
 ## 3. 转正（发布草稿）
+
+转正分支用 `post-<文章id>`。
 
 ### 方式 A：`npx hexo publish draft <文件名或唯一前缀>`
 
