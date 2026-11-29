@@ -23,9 +23,13 @@
 
 ### 2.1 提 PR
 
+**第一步永远是同步**（`AGENTS.md` 红线 12）：任何写操作之前先 fetch，确认基线是最新 `origin/source`。
+
 ```bash
+git fetch origin --prune
 git checkout source
-git pull
+git pull --ff-only origin source
+git status -sb                    # 出现 "[behind N]" 就先拉，不要往下走
 git checkout -b update_agents     # 分支命名见 2.2
 
 # 改文章 / 配置 / 主题 / 文档
@@ -34,9 +38,22 @@ git commit -m "<type>: <说明>"
 git push -u origin update_agents
 ```
 
+已有分支在半路落后时，先 `git rebase origin/source` 再推，不要带着旧基线开 PR：
+
+```bash
+git fetch origin --prune
+git rebase origin/source
+git push --force-with-lease origin <分支名>   # rebase 改写了历史，必须 force-with-lease
+```
+
 然后在 GitHub 网页创建 Pull Request：**base 必须是 `source`，不是 `master`**。
 本机没装 `gh` 时用网页；装了可用 `gh pr create --base source --fill`。
 创建后把链接发给用户并**停止**，等待审阅；不要自行合并。
+
+> 复核基线：`git log --oneline -1 origin/source` 与 `git merge-base --is-ancestor origin/source HEAD && echo OK`。
+> 若 PR 页面的 base sha 不是当前 `origin/source`，说明分支落后，先 rebase 再等人审。
+
+> **反面案例（2026-11-30）**：`update_agents` 分支在用户合并 PR #181 后仍留在旧基线上继续提交，靠事后 `rebase` 才把第二个提交摘出来重开 PR #182。教训是**先 fetch 再动手**，而不是先开 PR 再补同步。
 
 ### 2.2 分支命名（强制）
 
@@ -56,6 +73,7 @@ git push -u origin update_agents
 | 项 | 规则 |
 | --- | --- |
 | 分支 | 按 2.2：`update_agents` / `draft-<id>` / `post-<id>` / `other-<主题>` |
+| 基线 | 创建前 `git fetch` 并确认分支可追溯到当前 `origin/source`；落后须先 rebase |
 | base | 固定 `source`；`master` 永不作为 base |
 | 标题 | Conventional Commit 风格，如 `docs: 拆分 AGENTS.md 为 docs 规范库` |
 | 描述 | 必含：变更内容 / 影响面 / 验证方式 / 回滚方式 |
