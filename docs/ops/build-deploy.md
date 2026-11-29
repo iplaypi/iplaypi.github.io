@@ -34,6 +34,7 @@ git push -u origin update_agents
 
 然后在 GitHub 网页创建 Pull Request：**base 必须是 `source`，不是 `master`**。
 本机没装 `gh` 时用网页；装了可用 `gh pr create --base source --fill`。
+创建后把链接发给用户并**停止**，等待审阅；不要自行合并。
 
 ### 2.2 分支命名（强制）
 
@@ -56,13 +57,13 @@ git push -u origin update_agents
 | base | 固定 `source`；`master` 永不作为 base |
 | 标题 | Conventional Commit 风格，如 `docs: 拆分 AGENTS.md 为 docs 规范库` |
 | 描述 | 必含：变更内容 / 影响面 / 验证方式 / 回滚方式 |
-| 合并 | Squash merge；合并后删除分支 |
+| 合并 | **由用户手动 Squash merge**；Agent 只创建 PR，不合并、不开启 auto-merge；合并后删除分支 |
 | 例外 | 无。紧急修复也走 PR，可缩短评审时间 |
 
 ### 2.4 合并即发布
 
 - 合并到 `source` 后 GitHub Actions 自动构建并强推 `master`，约 3~5 分钟。
-- **Agent 协作约定**：创建 PR 后立即把链接发给用户；合并后立即告知结果。不轮询 `master`、不等待 Actions 完成（用户明确要求除外）。
+- **Agent 协作约定**：创建 PR 后立即把链接发给用户并停止，**不执行合并**（API / 网页 / auto-merge 都不行），由用户审阅后手动合并；不轮询 `master`、不等待 Actions 完成（用户明确要求除外）。
 - 构建失败时 `master` 不会被改动（守卫步骤会拦住）。
 - 提交信息用 Conventional Commit：`post:` 新文章 / `fix:` 修正 / `docs:` 文档 / `chore:` 杂项 / `ci:` 流水线 / `draft:` 草稿。
 
