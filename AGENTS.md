@@ -16,6 +16,7 @@
 9. **变更默认走 PR 合入 `source`**：base 固定 `source`（不是 `master`），Squash 合并后删除分支；合并即触发构建。分支名：管理规范 `update_agents`、草稿 `draft-<文章id>`、发文 `post-<文章id>`、其他 `other-<主题>`。
 10. **草稿/未发布文章先本地预览，人工确认后才 push/PR**（「未发布文章」含直接写在 `_posts/` 里的新文章，push ≠ 上线）：审核前内容只留本地（草稿在 `source/_drafts/`，直接成文的在 `source/_posts/`）；先本地预览（`npx hexo server --draft -p 4000`，`_posts` 新文章可省略 `--draft`）并取得用户明确确认，才可 commit/push 并开 PR。确认前禁止 `git push`、禁止建远程分支、禁止 PR；确认后正文再改，须重新确认。确认通过后先提交把产出固定：草稿轨道 push `draft-<id>`，其 PR 合并后再开 `post-<id>` 转正（须删 `_drafts` 副本）；直接成文轨道直接 push `post-<id>` 开 PR。**仅约束文章内容；更新 `AGENTS.md`、`docs/`、CI 等管理变更照常走 PR。**细节见 `docs/content/drafts.md` 第 2、4 节。
 11. **PR 后即时通知，不合并、不跟踪部署**：创建 PR 后立即把链接发给用户并停止；**不执行合并**（API、网页、auto-merge 都不行），由用户审阅后手动合并；不轮询 `master`、不等待 Actions 完成，除非用户明确要求。
+12. **每次动手前先同步**：任何写操作（改文件、建分支、提交、开 PR）之前，先 `git fetch origin --prune`，确认当前基线是最新 `origin/source`；本地落后就 `pull` / `rebase` / 重建分支，**禁止基于旧基线改代码或开 PR**。
 
 发布 = PR 合入 `source`；回滚 = `git revert` 开 PR 合入。任何情况下都不直接改 `master`。
 
@@ -61,7 +62,8 @@ npx hexo server --draft -p 4000
 npm ci --no-audit --no-fund
 
 # 提 PR（base 选 source）；草稿/未发布文章须先本地预览并经用户确认
-git checkout source && git pull
+git fetch origin --prune          # 红线 12：动手前先同步
+git checkout source && git pull --ff-only origin source
 git checkout -b update_agents     # 命名见 docs/ops/build-deploy.md 2.2
 git add -A && git commit -m "<type>: <说明>"
 git push -u origin update_agents
