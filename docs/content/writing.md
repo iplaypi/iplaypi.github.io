@@ -1,18 +1,24 @@
 # 文章写作规范
 
 > 适用：新写文章、修改文章元数据、发布前自检。
-> 上游：`AGENTS.md` → 红线 6
-> 配套：[`taxonomy.md`](taxonomy.md)（标签/分类）、[`drafts.md`](drafts.md)（草稿）、[`../ops/build-deploy.md`](../ops/build-deploy.md)（发布）
-> 最后核对：2026-11-29
+> 上游：`AGENTS.md` → 红线 6、10
+> 配套：[`taxonomy.md`](taxonomy.md)（标签/分类）、[`drafts.md`](drafts.md)（草稿与审核闸门）、[`../ops/build-deploy.md`](../ops/build-deploy.md)（发布）
+> 最后核对：2026-11-30
 
 ## 1. 两条写作轨道
 
-| 场景 | 命令 | 落盘目录 | 是否会被部署 |
+| 场景 | 命令 | 落盘目录 | 何时上线 |
 | --- | --- | --- | --- |
-| 一次写完、当天发 | `npx hexo new post "标题"` | `source/_posts/` | ✅ 推送即上线 |
-| 需要多天打磨 / 先攒素材 | `npx hexo new draft "标题"` | `source/_drafts/` | ❌ 永不部署 |
+| 一次写完、当天发 | `npx hexo new post "标题"` | `source/_posts/` | 合并到 `source` 后才上线 |
+| 需要多天打磨 / 先攒素材 | `npx hexo new draft "标题"` | `source/_drafts/` | ❌ 草稿 PR 永不上线，须转正到 `_posts` 才上线 |
 
 判据：**预计不能在一次提交内定稿的，一律先建 draft**，流程见 [`drafts.md`](drafts.md)。
+
+**两条轨道都受审核闸门约束**：push 不等于上线。`_posts` 里的新文章同样是「尚未公开的文章」，必须先本地预览、取得用户明确确认，才可 commit / push / 开 PR。规则见 [`drafts.md`](drafts.md) 第 2 节。
+
+```text
+写 _posts → hexo server -p 4000 本地预览 → 用户明确确认 → commit/push post-<id> → PR → 合并后上线
+```
 
 生成文件后统一重命名为连字符风格，避免空格和 ASCII 冒号：
 
@@ -135,5 +141,8 @@ grep -c '<!-- more -->' source/_posts/<你的文章>.md
 ## 5. 发布
 
 分支用 `post-<id>`（`<id>` 为 front-matter 里的 10 位 id），PR base 选 `source`。
+
+发布前顺序固定：**第 4 节自检 → 本地预览 → 用户明确确认 → commit / push → 开 PR**。跳过确认直接 push，等同把未定稿内容公开到线上候选分支（规则见 [`drafts.md`](drafts.md) 第 2 节）。
+
 合并后文章会自动出现在 `/guide/`，清单由 `scripts/guide-list.js` 在构建时生成，无需手工维护。
 提交、推送、等 CI、验证产物、回滚，全部见 [`../ops/build-deploy.md`](../ops/build-deploy.md)。
